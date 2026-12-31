@@ -117,7 +117,7 @@ const build=(R0,s)=>{const Q=R0.slice(39,54).map(r=>r.slice(1,21)),QH=/^sl/i.tes
   if(!po.start||!po.end||rab.length<2||rab.some(b=>!b.from||!b.to)||!boq.length)throw new Error('incomplete');
   const items=IH?IQ.slice(1).filter(x=>x[2]).map(x=>[x[0]||'Other',txt(x[1]),x[2],txt(x[3]),num(x[4]),x[5]]):s.items;
   return{live:true,items,po,rab,once,monthly,boq,wage,people,stock:stock.length?stock:s.stock,stockNote:'',links:s.links}};
-const VIEW='https://docs.google.com/spreadsheets/d/e/2PACX-1vScmRDKZKCkqlvB29ZPmAJqjkoLgSl0GZ_5w3HrGzHVvbDoi7GK4GcfylLe3g2ZwVhvRpCzLNAp0sEK/pub?gid=2031050039&single=true&output=csv';let wasLive=false;
+const VIEW='https://docs.google.com/spreadsheets/d/e/2PACX-1vTtaZAE4M4PpHvmfBNLSfZP_SHpySV35f_UDXE3BlhbCtrSJecJzgXL8o4taFZswcjMtwScO58I1dap/pub?gid=1766849063&single=true&output=csv';let wasLive=false;
 const getData=async first=>{if(!wasLive)first(DATA);try{let d;try{d=build(await sheetRows(VIEW),DATA)}catch(e){d=build(await sheetRows(VIEW.replace(/gid=\d+&single=true&/,'')),DATA)}wasLive=true;return d}catch(e){console.warn('Sheet:',e.message);if(wasLive)throw e;return DATA}};
 const sheetRun=()=>{let s=()=>{},n=()=>{};const o={withSuccessHandler(h){s=h;return o},withFailureHandler(h){n=h;return o},getData(first){getData(first).then(d=>s(d),e=>n(e))}};return o};
 </script>
